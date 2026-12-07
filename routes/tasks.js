@@ -152,8 +152,6 @@ router.get("/:id/", async (req, res) => {
 // Изменение задачи
 router.patch("/:id/", async (req, res) => {
   try {
-    console.log("PATCH body:", req.body);
-    console.log("PATCH content-type:", req.headers["content-type"]);
     const { id } = req.params;
     if (!isValidBody(req.body)) {
       return res.status(400).json({
@@ -169,11 +167,7 @@ router.patch("/:id/", async (req, res) => {
         error: "Некорректный UUID"
       });
     }
-
-    console.log("receivedFields:", receivedFields);
-    console.log("allowedFields:", allowedFields);
-    console.log("req.body:", req.body);
-
+    
     if (
       receivedFields.length === 0 ||
       receivedFields.some(field => !allowedFields.includes(field))
