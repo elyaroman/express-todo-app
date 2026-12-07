@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой список дел</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="container">
+    <header class="header">
+      <p class="eyebrow">PERSONAL PRODUCTIVITY</p>
+      <h1>Мой список дел</h1>
+      <p class="subtitle">Все задачи в одном месте.</p>
+    </header>
+
+    <section class="settings">
+      <label for="token">API-токен</label>
+      <input type="password" id="token" placeholder="Введите API-токен">
+
+      <label for="runId">Идентификатор списка (runId)</label>
+      <input type="text" id="runId" value="manual" placeholder="Например, manual">
+
+      <button id="loadTasksButton" class="secondary-button">
+        Загрузить задачи
+      </button>
+    </section>
+
+    <section class="task-form">
+      <h2>Новая задача</h2>
+
+      <form id="taskForm">
+        <input type="text" id="taskTitle" maxlength="200" placeholder="Что нужно сделать?" required>
+
+        <button type="submit" class="primary-button">
+          Добавить
+        </button>
+      </form>
+    </section>
+
+    <section class="tasks-section">
+      <div class="tasks-heading">
+        <h2>Мои задачи</h2>
+        <select id="taskFilter">
+          <option value="all">Все задачи</option>
+          <option value="active">Активные</option>
+          <option value="done">Выполненные</option>
+        </select>
+      </div>
+
+      <p id="taskCount" class="task-count">0 задач</p>
+
+      <p id="message" class="message"></p>
+      <ul id="taskList" class="task-list"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
